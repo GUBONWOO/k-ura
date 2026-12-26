@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    # 외부 공개(https)는 서버 nginx가 담당 → deploy/nginx-host.conf
+    # 컨테이너는 서버 자신과 LAN에서만 접속 가능
+    ports:
+      - "127.0.0.1:8085:80"
+      - "192.168.11.20:8085:80"
